@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^[A-Z0-9]{4}$/)",
+        "teams": {
+          "$team": {
+            ".write": "$room.matches(/^[A-Z0-9]{4}$/) && $team.matches(/^[a-z2-7]{10}$/) && newData.exists()",
+            ".validate": "newData.hasChildren(['n', 's', 'g', 't', 'd', 'u'])",
+            "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
+            "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 35" },
+            "g": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 8" },
+            "t": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5400" },
+            "d": { ".validate": "newData.isBoolean()" },
+            "u": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
